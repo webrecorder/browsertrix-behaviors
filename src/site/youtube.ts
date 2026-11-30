@@ -367,7 +367,7 @@ export class YoutubeBehavior implements AbstractBehavior<YoutubeState> {
         await requestYtdlp(
           window.location.href,
           targetUrl,
-          { format: "youtube", url: window.location.href, videoId },
+          [{ format: "youtube", url: window.location.href, videoId }],
           { format: "video/mp4" },
         );
       }

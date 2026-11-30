@@ -233,7 +233,7 @@ export async function addLinkBatch(
 export async function requestYtdlp(
   url: string,
   destinationUrl: string,
-  metadata: VideoMetadata,
+  metadata: VideoMetadata[],
   ytdlpOptions: YtdlpOptions = {},
 ): Promise<void> {
   if (typeof self["__bx_request_ytdlp"] === "function") {
