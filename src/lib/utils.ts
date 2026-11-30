@@ -18,6 +18,11 @@ type YtdlpOptions = {
   format?: string;
 };
 
+type YtdlpRequest = {
+  metadata: VideoMetadata;
+  options: YtdlpOptions;
+};
+
 const scrollOpts: ScrollIntoViewOptions = {
   behavior: "smooth",
   block: "center",
@@ -232,17 +237,10 @@ export async function addLinkBatch(
 
 export async function requestYtdlp(
   url: string,
-  destinationUrl: string,
-  metadata: VideoMetadata[],
-  ytdlpOptions: YtdlpOptions = {},
+  requests: YtdlpRequest[],
 ): Promise<void> {
   if (typeof self["__bx_request_ytdlp"] === "function") {
-    return await self["__bx_request_ytdlp"](
-      url,
-      destinationUrl,
-      JSON.stringify(metadata),
-      JSON.stringify(ytdlpOptions),
-    );
+    return await self["__bx_request_ytdlp"](url, JSON.stringify(requests));
   }
 }
 
