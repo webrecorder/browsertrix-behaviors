@@ -8,6 +8,16 @@ let _behaviorMgrClass: typeof BehaviorManager | null = null;
 
 const ONE_MEGABYTE = 1048576;
 
+type VideoMetadata = {
+  format: string;
+  url: string;
+  videoId?: string;
+};
+
+type YtdlpOptions = {
+  format?: string;
+};
+
 const scrollOpts: ScrollIntoViewOptions = {
   behavior: "smooth",
   block: "center",
@@ -217,6 +227,22 @@ export async function addLinkBatch(
     }
 
     await Promise.all(promises);
+  }
+}
+
+export async function requestYtdlp(
+  url: string,
+  destinationUrl: string,
+  metadata: VideoMetadata,
+  ytdlpOptions: YtdlpOptions = {},
+): Promise<void> {
+  if (typeof self["__bx_request_ytdlp"] === "function") {
+    return await self["__bx_request_ytdlp"](
+      url,
+      destinationUrl,
+      JSON.stringify(metadata),
+      JSON.stringify(ytdlpOptions),
+    );
   }
 }
 
