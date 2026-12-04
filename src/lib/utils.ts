@@ -8,8 +8,14 @@ let _behaviorMgrClass: typeof BehaviorManager | null = null;
 
 const ONE_MEGABYTE = 1048576;
 
-type VideoMetadata = {
-  format: string;
+type MediaMetadata = {
+  mediaType: string;
+  url: string;
+  videoId?: string;
+};
+
+type MediaRequest = {
+  mediaType: string;
   url: string;
   videoId?: string;
 };
@@ -19,7 +25,7 @@ type YtdlpOptions = {
 };
 
 type YtdlpRequest = {
-  metadata: VideoMetadata;
+  request: MediaRequest;
   options: YtdlpOptions;
 };
 
@@ -238,9 +244,14 @@ export async function addLinkBatch(
 export async function requestYtdlp(
   url: string,
   requests: YtdlpRequest[],
+  replayMetadata: MediaMetadata[],
 ): Promise<void> {
   if (typeof self["__bx_request_ytdlp"] === "function") {
-    return await self["__bx_request_ytdlp"](url, JSON.stringify(requests));
+    return await self["__bx_request_ytdlp"](
+      url,
+      JSON.stringify(requests),
+      JSON.stringify(replayMetadata),
+    );
   }
 }
 

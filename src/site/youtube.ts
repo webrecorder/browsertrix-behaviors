@@ -364,12 +364,16 @@ export class YoutubeBehavior implements AbstractBehavior<YoutubeState> {
       const videoId = this.videoId();
       if (videoId) {
         const targetUrl = `https://youtube.fuzzy.replayweb.page/videoplayback?id=${videoId}`;
-        await requestYtdlp(window.location.href, [
-          {
-            metadata: { format: "youtube", url: targetUrl, videoId },
-            options: { format: "video/mp4" },
-          },
-        ]);
+        await requestYtdlp(
+          window.location.href,
+          [
+            {
+              request: { mediaType: "youtube", url: targetUrl, videoId },
+              options: { format: "video/mp4" },
+            },
+          ],
+          [{ mediaType: "youtube", url: targetUrl, videoId }],
+        );
       }
     }
 
