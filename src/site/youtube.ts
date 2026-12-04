@@ -78,6 +78,39 @@ export class YoutubeBehavior implements AbstractBehavior<YoutubeState> {
     return false;
   }
 
+  isYoutubeVideo() {
+    return (
+      this.isYoutubeShort(window.location.href) ||
+      this.isYoutubeWatchPage(window.location.href)
+    );
+  }
+
+  isYoutubeShort(url: string) {
+    const parsed = new URL(url);
+    if (
+      parsed.host.match(/(www.)?youtu.be/) &&
+      parsed.pathname.startsWith("/shorts/")
+    ) {
+      return true;
+    }
+    return false;
+  }
+
+  isYoutubeWatchPage(url: string) {
+    const parsed = new URL(url);
+    if (parsed.host.match(/(www.)?youtu.be/)) {
+      return true;
+    }
+    if (parsed.host.match(/(www.)?(youtube.com|youtube-nocookie.com)/)) {
+      return (
+        parsed.pathname === "/watch" ||
+        parsed.pathname.startsWith("/shorts") ||
+        parsed.pathname.startsWith("/embed")
+      );
+    }
+    return false;
+  }
+
   // If this is a channel URL, returns the channel ID.
   channelId() {
     if (this.isChannel()) {
@@ -102,6 +135,35 @@ export class YoutubeBehavior implements AbstractBehavior<YoutubeState> {
       const match = window.location.pathname.match(/\/(@?[^/]+)/);
       if (match) {
         return match[1];
+      }
+    }
+  }
+
+  videoId(): string | undefined {
+    const parsed = URL.parse(window.location.href);
+    if (!parsed) {
+      return;
+    }
+    // https://youtu.be/videoid
+    if (parsed.hostname.match(/(www.?)youtu.be/)) {
+      return parsed.pathname.replace(/^\//, "");
+    }
+    if (parsed.hostname.match(/(www.)youtube.com/)) {
+      // https://www.youtube.com/watch?v=videoid
+      if (parsed.pathname === "/watch") {
+        return parsed.searchParams.get("v") || undefined;
+      }
+      // https://www.youtube.com/embed/videoid
+      // Note that embedded playlists have a similar, overlapping format:
+      // https://www.youtube.com/embed/videoseries?list=playlistid
+      // We currently do NOT want to capture these.
+      if (parsed.pathname.startsWith("/embed")) {
+        const id = parsed.pathname.replace(/^\/embed\//, "");
+        if (id === "videoseries") {
+          return;
+        } else {
+          return id;
+        }
       }
     }
   }
@@ -260,7 +322,7 @@ export class YoutubeBehavior implements AbstractBehavior<YoutubeState> {
   }
 
   async *run(ctx: Context<YoutubeState>) {
-    const { addLink, waitUntilNode, waitUnit } = ctx.Lib;
+    const { addLink, requestYtdlp, waitUntilNode, waitUnit } = ctx.Lib;
 
     // If we're on the root URL for a channel, and not any of its tabs,
     // use this as a signal we want to add the /videos page and then
@@ -296,6 +358,23 @@ export class YoutubeBehavior implements AbstractBehavior<YoutubeState> {
     // that playlist.
     if (this.isSinglePlaylistView()) {
       yield* this.iterFullPlaylist(ctx);
+    }
+
+    if (this.isYoutubeVideo()) {
+      const videoId = this.videoId();
+      if (videoId) {
+        const targetUrl = `https://youtube.fuzzy.replayweb.page/videoplayback?id=${videoId}`;
+        await requestYtdlp(
+          window.location.href,
+          [
+            {
+              request: { mediaType: "youtube", url: targetUrl, videoId },
+              options: { format: "video/mp4" },
+            },
+          ],
+          [{ mediaType: "youtube", url: targetUrl, videoId }],
+        );
+      }
     }
 
     if (window !== top && window.location.href.indexOf("/embed/") > 0) {
