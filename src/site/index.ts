@@ -1,4 +1,5 @@
 import { BlueskyBehavior } from "./bsky";
+import { CnnBehavior } from "./cnn";
 import { FacebookTimelineBehavior } from "./facebook";
 import { InstagramPostsBehavior } from "./instagram";
 import { TelegramBehavior } from "./telegram";
@@ -8,6 +9,7 @@ import { YoutubeBehavior } from "./youtube";
 
 const siteBehaviors = [
   BlueskyBehavior,
+  CnnBehavior,
   InstagramPostsBehavior,
   TwitterTimelineBehavior,
   FacebookTimelineBehavior,

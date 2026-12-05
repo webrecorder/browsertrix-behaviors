@@ -12,6 +12,8 @@ type MediaMetadata = {
   mediaType: string;
   url: string;
   videoId?: string;
+  selector?: string;
+  replaceWith?: string;
 };
 
 type MediaRequest = {
