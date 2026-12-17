@@ -322,7 +322,8 @@ export class YoutubeBehavior implements AbstractBehavior<YoutubeState> {
   }
 
   async *run(ctx: Context<YoutubeState>) {
-    const { addLink, requestYtdlp, waitUntilNode, waitUnit } = ctx.Lib;
+    const { addLink, requestExternalMediaDownload, waitUntilNode, waitUnit } =
+      ctx.Lib;
 
     // If we're on the root URL for a channel, and not any of its tabs,
     // use this as a signal we want to add the /videos page and then
@@ -364,7 +365,7 @@ export class YoutubeBehavior implements AbstractBehavior<YoutubeState> {
       const videoId = this.videoId();
       if (videoId) {
         const targetUrl = `https://youtube.fuzzy.replayweb.page/videoplayback?id=${videoId}`;
-        await requestYtdlp(
+        await requestExternalMediaDownload(
           window.location.href,
           [
             {

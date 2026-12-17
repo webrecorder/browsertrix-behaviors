@@ -22,13 +22,13 @@ export class VimeoBehavior implements AbstractBehavior<VimeoState> {
   }
 
   async *run(ctx: Context<VimeoState>) {
-    const { getState, requestYtdlp } = ctx.Lib;
+    const { getState, requestExternalMediaDownload } = ctx.Lib;
 
     if (this.isLoggedIn(ctx)) {
       yield getState(ctx, "Requesting yt-dlp", "videos");
 
       const url = `https://vimeo.fuzzy.replayweb.page${window.location.pathname}`;
-      await requestYtdlp(
+      await requestExternalMediaDownload(
         window.location.href,
         [{ request: { mediaType: "genericSingle", url }, options: {} }],
         // Rewrites currently left empty since we don't have Vimeo replay working yet

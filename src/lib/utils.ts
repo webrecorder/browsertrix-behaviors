@@ -243,13 +243,13 @@ export async function addLinkBatch(
   }
 }
 
-export async function requestYtdlp(
+export async function requestExternalMediaDownload(
   url: string,
   requests: YtdlpRequest[],
   replayMetadata: MediaMetadata[],
 ): Promise<void> {
-  if (typeof self["__bx_request_ytdlp"] === "function") {
-    return await self["__bx_request_ytdlp"](
+  if (typeof self["__bx_requestExternalMediaDownload"] === "function") {
+    return await self["__bx_requestExternalMediaDownload"](
       url,
       JSON.stringify(requests),
       JSON.stringify(replayMetadata),

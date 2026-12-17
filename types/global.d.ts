@@ -3,7 +3,7 @@ import { type BehaviorManager } from "../src";
 interface BehaviorGlobals {
   __bx_addLink?: (url: string, alwaysObeyScope: boolean) => Promise<void>;
   __bx_addLinkBatch?: (urls: string, alwaysObeyScope: boolean) => Promise<void>;
-  __bx_request_ytdlp?: (
+  __bx_requestExternalMediaDownload?: (
     url: string,
     requests: string,
     metadata: string,

@@ -29,7 +29,7 @@ export class CnnBehavior implements AbstractBehavior<CnnState> {
   }
 
   async *run(ctx: Context<CnnState>) {
-    const { getState, requestYtdlp, waitUntilNode } = ctx.Lib;
+    const { getState, requestExternalMediaDownload, waitUntilNode } = ctx.Lib;
 
     yield getState(ctx, "Waiting for video player to load", "videos");
     const player = (await waitUntilNode(
@@ -42,7 +42,7 @@ export class CnnBehavior implements AbstractBehavior<CnnState> {
       const videoId = this.videoId(player);
       const replacementUrl = `https://fuzzy.replayweb.page/${videoId}`;
 
-      await requestYtdlp(
+      await requestExternalMediaDownload(
         window.location.href,
         [
           {
