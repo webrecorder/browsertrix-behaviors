@@ -27,7 +27,7 @@ export class VimeoBehavior implements AbstractBehavior<VimeoState> {
     if (this.isLoggedIn(ctx)) {
       yield getState(ctx, "Requesting yt-dlp", "videos");
 
-      const url = `https://vimeo.fuzzy.replayweb.page${window.location.pathname}`;
+      const url = `urn:media:vimeo:video:${window.location.pathname}`;
       await requestExternalMediaDownload(
         window.location.href,
         [{ request: { mediaType: "genericSingle", url }, options: {} }],

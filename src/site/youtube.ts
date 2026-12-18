@@ -364,7 +364,7 @@ export class YoutubeBehavior implements AbstractBehavior<YoutubeState> {
     if (this.isYoutubeVideo()) {
       const videoId = this.videoId();
       if (videoId) {
-        const targetUrl = `https://youtube.fuzzy.replayweb.page/videoplayback?id=${videoId}`;
+        const targetUrl = `urn:media:youtube:video:${videoId}`;
         await requestExternalMediaDownload(
           window.location.href,
           [

@@ -40,7 +40,7 @@ export class CnnBehavior implements AbstractBehavior<CnnState> {
     )) as HTMLElement | null;
     if (player) {
       const videoId = this.videoId(player);
-      const replacementUrl = `https://fuzzy.replayweb.page/${videoId}`;
+      const replacementUrl = `urn:media:cnn:video:${videoId}`;
 
       await requestExternalMediaDownload(
         window.location.href,
